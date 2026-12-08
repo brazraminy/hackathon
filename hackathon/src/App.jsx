@@ -1,122 +1,111 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import "./App.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+// Opções da primeira tela. Troque os textos pelos seus.
+const OPCOES = [
+  { id: "Meu", rotulo: "Opção 1" },
+  { id: "opcao2", rotulo: "Opção 2" },
+  { id: "opcao3", rotulo: "Opção 3" },
+];
 
+function TelaInicial({ onEscolher }) {
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <main className="tela">
+      <header className="topo">
+        <h1 className="titulo-topo">AJ1</h1>
+      </header>
+      <section className="centro">
+        <h2 className="titulo-central">Meu Futuro Yoke</h2>
+        <h3>yujuiyu</h3>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
+        <div className="botoes">
+          {OPCOES.map((opcao) => (
+            <button
+              key={opcao.id}
+              type="button"
+              className="botao-quadrado"
+              onClick={() => onEscolher(opcao)}
+            >
+              {opcao.rotulo}
+            </button>
+          ))}
         </div>
       </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+    </main>
+  );
 }
 
-export default App
+// Tela provisória: serve de modelo para as próximas telas.
+function TelaSeguinte({ opcao, onVoltar, onConcluir }) {
+  return (
+    <main className="tela">
+      <header className="topo">
+        <h1 className="titulo-topo">{opcao.rotulo.toUpperCase()}</h1>
+      </header>
+
+      <section className="centro">
+        <h2 className="titulo-central">Segunda tela</h2>
+
+        {/* Coloque aqui os campos do formulário */}
+
+        <div className="acoes">
+          <button type="button" className="botao-texto" onClick={onVoltar}>
+            Voltar
+          </button>
+          <button type="button" className="botao-principal" onClick={onConcluir}>
+            Continuar
+          </button>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+// Tela provisória final: troque pela próxima tela do seu formulário.
+function TelaFinal({ onRecomecar }) {
+  return (
+    <main className="tela">
+      <header className="topo">
+        <h1 className="titulo-topo">CONCLUÍDO</h1>
+      </header>
+
+      <section className="centro">
+        <h2 className="titulo-central">Terceira tela</h2>
+        <button type="button" className="botao-principal" onClick={onRecomecar}>
+          Recomeçar
+        </button>
+      </section>
+    </main>
+  );
+}
+
+export default function App() {
+  const [tela, setTela] = useState("inicial");
+  const [dados, setDados] = useState({});
+
+  function escolher(opcao) {
+    setDados((anterior) => ({ ...anterior, opcao }));
+    setTela("segunda");
+  }
+
+  function recomecar() {
+    setDados({});
+    setTela("inicial");
+  }
+
+  if (tela === "segunda" && dados.opcao) {
+    return (
+      <TelaSeguinte
+        opcao={dados.opcao}
+        onVoltar={() => setTela("inicial")}
+        onConcluir={() => setTela("terceira")}
+      />
+    );
+  }
+
+  if (tela === "terceira") {
+    return <TelaFinal onRecomecar={recomecar} />;
+  }
+
+  return <TelaInicial onEscolher={escolher} />;
+}
