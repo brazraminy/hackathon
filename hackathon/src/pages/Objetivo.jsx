@@ -53,7 +53,7 @@ export default function Objetivo() {
             <input type="number" value={valorTotal} onChange={(e) => setValorTotal(e.target.value)} placeholder="0,00" />
             <span>R$</span>
           </div>
-          <p className="dica">Ex: R$ 500.000 para a sua aposentadoria.</p>
+          <p className="dica">Ex: 10% ao ano é um bom redimento, parecido com o CDI hoje</p>
         </>
       )}
 
