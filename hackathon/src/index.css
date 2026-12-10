@@ -30,3 +30,29 @@ label { display: block; text-align: left; font-size: 14px; margin-bottom: 20px; 
 input { width: 100%; margin-top: 8px; padding: 14px; border: 1px solid #d5ddd9; border-radius: 10px; font-family: inherit; }
 .continuar { width: 100%; padding: 16px; background: #12a37f; color: #fff; border: none;
   border-radius: 10px; font-weight: 600; font-size: 16px; cursor: pointer; margin-top: 20px; }
+  .topo-centro { flex: 1; text-align: center; margin-right: 32px; }
+
+.chamada.centro { text-align: center; font-size: 22px; }
+
+.abas { display: flex; background: #eef1ef; border-radius: 12px; padding: 4px; margin-bottom: 28px; }
+.aba { flex: 1; padding: 12px; border: none; background: transparent; border-radius: 10px;
+  font-family: inherit; font-weight: 600; font-size: 13px; color: #888; cursor: pointer; }
+.aba.ativa { background: #fff; color: #222; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+
+.pergunta { text-align: left; font-weight: 600; font-size: 17px; margin-bottom: 14px; }
+
+.campo-sufixo { position: relative; }
+.campo-sufixo input { margin-top: 0; padding-right: 48px; font-weight: 600; font-size: 18px; }
+.campo-sufixo input:focus { outline: 2px solid #12a37f; border-color: transparent; }
+.campo-sufixo span { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); color: #999; }
+
+.dica { text-align: left; font-size: 12px; color: #888; margin-top: 10px; }
+
+.ilustracao { display: flex; justify-content: center; align-items: center; height: 280px;
+  margin: 10px 0 28px; border-radius: 20px; background: #eaf7f2; color: #12a37f; }
+.ilustracao img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.texto { color: #666; font-size: 14px; line-height: 1.5; }
+
+.card:has(.rodape) { position: relative; padding-bottom: 100px; }
+.continuar.rodape { position: absolute; bottom: 24px; left: 24px; right: 24px; width: auto; }

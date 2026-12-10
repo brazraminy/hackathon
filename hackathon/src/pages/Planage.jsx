@@ -10,8 +10,8 @@ export default function Planeje() {
   const atualizar = (e) => setForm({ ...form, [e.target.name]: e.target.value })
 
   const continuar = () => {
-    console.log('Objetivo:', state?.objetivo, 'Dados:', form)
-    // aqui depois você navega para a etapa 2
+  navigate('/objetivo', { state: { ...state, ...form } })
+
   }
 
   return (
