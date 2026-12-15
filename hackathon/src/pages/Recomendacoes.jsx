@@ -73,7 +73,7 @@ export default function Recomendacoes() {
         </section>
       ))}
 
-      <button className="contratar">Quero contratar</button>
+      <button className="contratar" onClick= {() => navigate('/cadastro')}> Quero contratar</button>
     </div>
   )
 }

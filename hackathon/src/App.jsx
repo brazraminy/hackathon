@@ -4,6 +4,7 @@ import Planeje from './pages/Planeje'
 import Objetivo from './pages/Objetivo'
 import Sucessao from './pages/Sucessao'
 import Recomendacoes from './pages/Recomendacoes'
+import Cadastro from './pages/Cadastro'
 
 export default function App() {
   return (
@@ -13,6 +14,7 @@ export default function App() {
       <Route path="/objetivo" element={<Objetivo />} />
       <Route path="/sucessao" element={<Sucessao />} />
       <Route path="/recomendacoes" element={<Recomendacoes />} />
+      <Route path="/cadastro" element={<Cadastro/>} />
     </Routes>
   )
 }

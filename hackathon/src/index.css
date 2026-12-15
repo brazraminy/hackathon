@@ -81,3 +81,16 @@ input { width: 100%; margin-top: 8px; padding: 14px; border: 1px solid #d5ddd9; 
 .contratar { width: 100%; padding: 16px; background: #1a2233; color: #fff; border: none;
   border-radius: 10px; font-family: inherit; font-weight: 600; font-size: 16px;
   cursor: pointer; margin: 8px 0 24px; }
+  .form-cadastro { margin-top: 8px; }
+.form-cadastro label { font-weight: 600; margin-bottom: 16px; }
+.form-cadastro input { font-weight: 400; background: #fff; }
+.form-cadastro input:focus { outline: 2px solid #12a37f; border-color: transparent; }
+
+.form-cadastro .continuar { margin-top: 8px; }
+
+.sucesso { background: #e4f6f0; color: #0b7d60; font-weight: 600; font-size: 14px;
+  padding: 12px; border-radius: 10px; margin-top: 16px; }
+
+.link-conta { display: block; margin: 20px auto 24px; background: none; border: none;
+  color: #12a37f; font-family: inherit; font-weight: 600; font-size: 14px;
+  text-decoration: underline; cursor: pointer; }
