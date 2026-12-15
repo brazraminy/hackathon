@@ -1,5 +1,8 @@
 import { useNavigate } from 'react-router-dom'
 import { ArrowLeft, TreeDeciduous } from 'lucide-react'
+<div className='ilustrucao'>
+<img src='/foto.png' alt='minha foto' />
+</div>
 
 export default function Sucessao() {
   const navigate = useNavigate()
