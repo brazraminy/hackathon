@@ -17,7 +17,7 @@ export default function Sucessao() {
 
       <h2 className="chamada centro">Deixe segurança para sua família</h2>
       <p className="texto">
-        Com a Yoke, seu patrimônio vira segurança e tranquilidade para quem você mais ama.
+        Com a Yoke, seu dinheiro pode virar uma herança para quem você ama, e você ainda tem liberdade para usar se precisar.
       </p>
 
       <button className="continuar rodape" onClick={() => navigate('/recomendacoes')}>
